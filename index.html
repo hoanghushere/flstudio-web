@@ -31,5 +31,23 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 <body>
   <canvas id="loopcraft_canvas"></canvas>
   <div id="loopcraft_loading">Loading LoopCraft&hellip;</div>
+  <script>
+    // ?cursor draws a page-level pointer: Chromium NX keyboard/mouse mode moves
+    // the mouse with the right stick but never shows the host cursor.
+    if (new URLSearchParams(location.search).has('cursor')) {
+      const c = document.createElement('div');
+      c.style.cssText = 'position:fixed;left:0;top:0;width:18px;height:18px;margin:-2px 0 0 -2px;' +
+        'pointer-events:none;z-index:9999;display:none;' +
+        'background:rgba(255,255,255,.9);clip-path:polygon(0 0,100% 55%,55% 62%,75% 100%,58% 100%,40% 66%,0 100%);' +
+        'filter:drop-shadow(0 0 2px #000)';
+      document.body.appendChild(c);
+      addEventListener('mousemove', e => {
+        c.style.display = 'block';
+        c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+      }, { passive: true });
+      addEventListener('mousedown', () => c.style.background = '#ffd34d');
+      addEventListener('mouseup', () => c.style.background = 'rgba(255,255,255,.9)');
+    }
+  </script>
 </body>
 </html>
