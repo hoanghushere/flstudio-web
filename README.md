@@ -1,5 +1,3 @@
-# LoopCraft Web
+# FL Studio Web (LoopCraft)
 
-Static WASM build of [storytold/loopcraft](https://github.com/storytold/loopcraft) (MIT OR Apache-2.0), built with trunk from `apps/loopcraft-web`, hosted on Vercel so it can be opened in Chromium NX on a Nintendo Switch. Add `?demo` to the URL for the demo song. Note: the web build cannot open/save files yet.
-
-Safari audio fix: ScriptProcessor 1 input channel, getChannelData instead of copyToChannel, AudioContext resume on capture-phase pointer/key/click.
+Static WASM build of [storytold/loopcraft](https://github.com/storytold/loopcraft) (MIT OR Apache-2.0), built with trunk from `apps/loopcraft-web`, hosted on Vercel for Chromium NX on Nintendo Switch. Add `?demo` for the demo song, `&webgl` to force WebGL2 (required on Chromium NX). Local patches: Safari audio fix, ?webgl flag, 4096-frame audio buffer. Note: the web build cannot open/save files yet.
