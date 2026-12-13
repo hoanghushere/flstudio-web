@@ -12,7 +12,7 @@
 <script type="module">
 import init, * as bindings from './loopcraft-web-a7e1de87c5a15de0.js';
 
-const wasm = await init({ module_or_path: './loopcraft-web-5b8509156cc8938c_bg.wasm' });
+const wasm = await init({ module_or_path: './loopcraft-web-e73b4e8e4278eb5d_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -27,7 +27,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     #loopcraft_loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       padding: 0 16px; text-align: center; white-space: pre-line; color: #b8c0c8; font: 14px/1.5 system-ui, sans-serif; pointer-events: none; }
   </style>
-<link rel="modulepreload" href="./loopcraft-web-a7e1de87c5a15de0.js" crossorigin="anonymous" integrity="sha384-8rsyQf5fWJDX1ufwLoZ33wkFtfHhfFOprsH8BO6zSa2/294ajSbiIfi27aNZpM0Q"><link rel="preload" href="./loopcraft-web-5b8509156cc8938c_bg.wasm" crossorigin="anonymous" integrity="sha384-o4PS6BoMuBw/Jmyef/FuweL0OtMpxia+tSYM0lBc/ycd0B8uHp4bJrD+n1zXceWv" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./loopcraft-web-a7e1de87c5a15de0.js" crossorigin="anonymous" integrity="sha384-8rsyQf5fWJDX1ufwLoZ33wkFtfHhfFOprsH8BO6zSa2/294ajSbiIfi27aNZpM0Q"><link rel="preload" href="./loopcraft-web-e73b4e8e4278eb5d_bg.wasm" crossorigin="anonymous" integrity="sha384-otlCW9Ejx/u2cLqP1lT0/jXj6TTQh1hVUBJJRgKo6WFeHQaQTMHJjFSaUL0Y5V9d" as="fetch" type="application/wasm"></head>
 <body>
   <canvas id="loopcraft_canvas"></canvas>
   <div id="loopcraft_loading">Loading</div>
