@@ -1,0 +1,13 @@
+{
+  "name": "FL Studio Web - hoanghus",
+  "short_name": "FL Studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#150f22",
+  "theme_color": "#150f22",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
