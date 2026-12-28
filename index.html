@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#141a21">
+  <meta name="theme-color" content="#150f22">
   <meta name="description" content="FL Studio Web - hoanghus: beats, patterns and songs in the browser">
   <title>FL Studio Web - hoanghus</title>
   <link rel="icon" href="./favicon-5120f001078b6581.svg" integrity="sha384-sqYJGyqCFwJ30DOekQ+PKOLXPTYN5Rlf/lBuIbZg/13VCe+3MEomhP8awZAT6V6T"/>
@@ -22,7 +22,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #141a21; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #150f22; }
     #loopcraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
     #loopcraft_loading { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 22px;
       align-items: center; justify-content: center;
@@ -30,8 +30,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     #loopcraft_loading .brand { position: relative; height: 44px; width: 320px; max-width: 90vw; }
     #loopcraft_loading .brand span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       font-size: 34px; font-weight: 800; letter-spacing: .5px; opacity: 0; }
-    #loopcraft_loading .brand .fl { color: #ff8c2e; animation: brand-fl 1.8s ease-in-out infinite; }
-    #loopcraft_loading .brand .hh { color: #f2f5f8; animation: brand-hh 1.8s ease-in-out infinite; }
+    #loopcraft_loading .brand .fl { color: #b26bff; animation: brand-fl 1.8s ease-in-out infinite; }
+    #loopcraft_loading .brand .hh { color: #efe6ff; animation: brand-hh 1.8s ease-in-out infinite; }
     @keyframes brand-fl { 0%, 42% { opacity: 1; transform: translateY(0); } 50%, 92% { opacity: 0; transform: translateY(-14px); }
       100% { opacity: 1; transform: translateY(0); } }
     @keyframes brand-hh { 0%, 42% { opacity: 0; transform: translateY(14px); } 50%, 92% { opacity: 1; transform: translateY(0); }
@@ -39,17 +39,32 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     #loopcraft_loading .bar { width: 240px; max-width: 70vw; height: 6px; border-radius: 3px;
       background: rgba(255,255,255,.12); overflow: hidden; }
     #loopcraft_loading .bar i { display: block; height: 100%; width: 40%; border-radius: 3px;
-      background: linear-gradient(90deg, #ff8c2e, #ffd34d); animation: bar-slide 1.2s ease-in-out infinite alternate; }
+      background: linear-gradient(90deg, #8b3dff, #d18bff); animation: bar-slide 1.2s ease-in-out infinite alternate; }
+    #loopcraft_loading .load-inner { display: flex; flex-direction: column; gap: 22px; align-items: center; }
+    #loopcraft_loading .rotate-hint { display: none; font-size: 13px; color: #b9a8d9; }
+    @media (orientation: portrait) and (max-width: 820px) {
+      #loopcraft_loading .load-inner { transform: rotate(90deg); }
+      #loopcraft_loading .rotate-hint { display: block; }
+    }
     @keyframes bar-slide { from { transform: translateX(-60%); } to { transform: translateX(210%); } }
     #loopcraft_loading .hint { font-size: 13px; color: #8b96a1; }
   </style>
 <link rel="modulepreload" href="./loopcraft-web-42f27184e465348c.js" crossorigin="anonymous" integrity="sha384-yUM+0H5DinUNrffBqKt6a43ob6uZXf53q8m/sUFa4XUzqBx9w3HcpkK3Zy9gUmW1"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./loopcraft-web-3bedb80b271cbe83_bg.wasm" crossorigin="anonymous" integrity="sha384-o09PGXJz4DZY0xubymCP0bPMhhFY2toRkNRCfwd5GkMcYU1JKWi0PBfolWYaJZM9" as="fetch" type="application/wasm"></head>
 <body>
   <canvas id="loopcraft_canvas"></canvas>
-  <div id="loopcraft_loading"><div class="brand"><span class="fl">FL Studio</span><span class="hh">hoanghus</span></div><div class="bar"><i></i></div><div class="hint">Loading&hellip;</div></div>
+  <div id="loopcraft_loading"><div class="load-inner"><div class="brand"><span class="fl">FL Studio</span><span class="hh">hoanghus</span></div><div class="bar"><i></i></div><div class="hint">Loading&hellip;</div><div class="rotate-hint">Xoay ngang máy để dùng tốt nhất</div></div></div>
   <script>
     // ?cursor draws a page-level pointer: Chromium NX keyboard/mouse mode moves
     // the mouse with the right stick but never shows the host cursor.
+    // Mobile portrait: first tap goes fullscreen + locks landscape where supported.
+    addEventListener('pointerdown', () => {
+      if (matchMedia('(orientation: portrait) and (max-width: 820px)').matches &&
+          document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen()
+          .then(() => screen.orientation && screen.orientation.lock('landscape'))
+          .catch(() => {});
+      }
+    }, { once: true });
     if (new URLSearchParams(location.search).has('cursor')) {
       const c = document.createElement('div');
       c.style.cssText = 'position:fixed;left:0;top:0;width:18px;height:18px;margin:-2px 0 0 -2px;' +
