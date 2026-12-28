@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#150f22">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
   <meta name="description" content="FL Studio Web - hoanghus: beats, patterns and songs in the browser">
   <title>FL Studio Web - hoanghus</title>
   <link rel="icon" href="./favicon-5120f001078b6581.svg" integrity="sha384-sqYJGyqCFwJ30DOekQ+PKOLXPTYN5Rlf/lBuIbZg/13VCe+3MEomhP8awZAT6V6T"/>
@@ -56,10 +60,12 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   <script>
     // ?cursor draws a page-level pointer: Chromium NX keyboard/mouse mode moves
     // the mouse with the right stick but never shows the host cursor.
-    // Mobile portrait: first tap goes fullscreen + locks landscape where supported.
+    // Default: hide browser chrome. First tap on touch/small screens goes
+    // fullscreen and locks landscape where supported (Android Chrome).
+    // Installed to home screen, the manifest opens fullscreen with no bars.
     addEventListener('pointerdown', () => {
-      if (matchMedia('(orientation: portrait) and (max-width: 820px)').matches &&
-          document.documentElement.requestFullscreen) {
+      const small = matchMedia('(pointer: coarse)').matches || innerWidth <= 1024;
+      if (small && !document.fullscreenElement && document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen()
           .then(() => screen.orientation && screen.orientation.lock('landscape'))
           .catch(() => {});
