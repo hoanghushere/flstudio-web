@@ -13,10 +13,12 @@
   <title>FL Studio Web - hoanghus</title>
   <link rel="icon" href="./favicon-5120f001078b6581.svg" integrity="sha384-sqYJGyqCFwJ30DOekQ+PKOLXPTYN5Rlf/lBuIbZg/13VCe+3MEomhP8awZAT6V6T"/>
   
+  
+  
 <script type="module">
 import init, * as bindings from './loopcraft-web-42f27184e465348c.js';
 
-const wasm = await init({ module_or_path: './loopcraft-web-3bedb80b271cbe83_bg.wasm' });
+const wasm = await init({ module_or_path: './loopcraft-web-f8b1739c85fd56f1_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -57,7 +59,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     @keyframes bar-slide { from { transform: translateX(-60%); } to { transform: translateX(210%); } }
     #loopcraft_loading .hint { font-size: 13px; color: #8b96a1; }
   </style>
-<link rel="modulepreload" href="./loopcraft-web-42f27184e465348c.js" crossorigin="anonymous" integrity="sha384-yUM+0H5DinUNrffBqKt6a43ob6uZXf53q8m/sUFa4XUzqBx9w3HcpkK3Zy9gUmW1"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./loopcraft-web-3bedb80b271cbe83_bg.wasm" crossorigin="anonymous" integrity="sha384-o09PGXJz4DZY0xubymCP0bPMhhFY2toRkNRCfwd5GkMcYU1JKWi0PBfolWYaJZM9" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./loopcraft-web-42f27184e465348c.js" crossorigin="anonymous" integrity="sha384-yUM+0H5DinUNrffBqKt6a43ob6uZXf53q8m/sUFa4XUzqBx9w3HcpkK3Zy9gUmW1"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./loopcraft-web-f8b1739c85fd56f1_bg.wasm" crossorigin="anonymous" integrity="sha384-dkxMA8nJ8+/D5B2A5Bxm8XS8Q1SFuy+Pf/Hy3fKMQItJIXAkVbEGqGmPlPcHLvw1" as="fetch" type="application/wasm"></head>
 <body>
   <canvas id="loopcraft_canvas"></canvas>
   <div id="loopcraft_loading"><div class="load-inner"><div class="brand"><span class="fl">FL Studio</span><span class="hh">hoanghus</span></div><div class="bar"><i></i></div><div class="hint">Loading&hellip;</div></div></div>
