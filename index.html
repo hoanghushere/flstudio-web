@@ -36,11 +36,11 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     #loopcraft_loading .brand { position: relative; height: 44px; width: 320px; max-width: 90vw; }
     #loopcraft_loading .brand span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       font-size: 34px; font-weight: 800; letter-spacing: .5px; opacity: 0; }
-    #loopcraft_loading .brand .fl { color: #b26bff; animation: brand-fl 10s ease-in-out infinite; }
-    #loopcraft_loading .brand .hh { color: #efe6ff; animation: brand-hh 10s ease-in-out infinite; }
-    @keyframes brand-fl { 0%, 46% { opacity: 1; transform: translateY(0); } 50%, 96% { opacity: 0; transform: translateY(-14px); }
+    #loopcraft_loading .brand .fl { color: #b26bff; animation: brand-fl 1.8s ease-in-out infinite; }
+    #loopcraft_loading .brand .hh { color: #efe6ff; animation: brand-hh 1.8s ease-in-out infinite; }
+    @keyframes brand-fl { 0%, 42% { opacity: 1; transform: translateY(0); } 50%, 92% { opacity: 0; transform: translateY(-14px); }
       100% { opacity: 1; transform: translateY(0); } }
-    @keyframes brand-hh { 0%, 46% { opacity: 0; transform: translateY(14px); } 50%, 96% { opacity: 1; transform: translateY(0); }
+    @keyframes brand-hh { 0%, 42% { opacity: 0; transform: translateY(14px); } 50%, 92% { opacity: 1; transform: translateY(0); }
       100% { opacity: 0; transform: translateY(14px); } }
     #loopcraft_loading .bar { width: 240px; max-width: 70vw; height: 6px; border-radius: 3px;
       background: rgba(255,255,255,.12); overflow: hidden; }
