@@ -70,13 +70,22 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     // fullscreen and locks landscape where supported (Android Chrome).
     // Installed to home screen, the manifest opens fullscreen with no bars.
     addEventListener('pointerdown', () => {
-      const small = matchMedia('(pointer: coarse)').matches || innerWidth <= 1024;
+      const small = innerWidth <= 1024; // not Switch (1280): fullscreen hangs Chromium NX
       if (small && !document.fullscreenElement && document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen()
           .then(() => screen.orientation && screen.orientation.lock('landscape'))
           .catch(() => {});
       }
     }, { once: true });
+    // Surface load failures on the loading screen (Switch has no console).
+    (() => {
+      const hint = () => document.querySelector('#loopcraft_loading .hint');
+      const show = m => { const el = hint(); if (el) el.textContent = m; };
+      addEventListener('error', e => show('Lỗi load: ' + (e.message || e.type)));
+      addEventListener('unhandledrejection', e =>
+        show('Lỗi load: ' + ((e.reason && e.reason.message) || e.reason || 'unknown')));
+      setTimeout(() => { if (hint()) show('Vẫn đang load… chờ thêm, đừng chạm màn hình'); }, 60000);
+    })();
     // Rotated-canvas pointer remap: canvas point (lx, ly) shows at screen
     // (innerWidth - ly, lx), so feed handlers (clientY, innerWidth - clientX).
     (() => {
