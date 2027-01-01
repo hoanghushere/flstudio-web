@@ -16,9 +16,9 @@
   
   
 <script type="module">
-import init, * as bindings from './loopcraft-web-7daf72baa8bc29d4.js';
+import init, * as bindings from './loopcraft-web-6229ca8c9b9d8270.js';
 
-const wasm = await init({ module_or_path: './loopcraft-web-f5958b0cf4f27911_bg.wasm' });
+const wasm = await init({ module_or_path: './loopcraft-web-dd04d20e0d9e9223_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -59,7 +59,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     @keyframes bar-slide { from { transform: translateX(-60%); } to { transform: translateX(210%); } }
     #loopcraft_loading .hint { font-size: 13px; color: #8b96a1; }
   </style>
-<link rel="modulepreload" href="./loopcraft-web-7daf72baa8bc29d4.js" crossorigin="anonymous" integrity="sha384-h7sV5UPza8VHocgF1/5sjF6MZiVDh3gu0LkijkrB4AJHg5MJgvOU/nYXNfyebbF3"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./loopcraft-web-f5958b0cf4f27911_bg.wasm" crossorigin="anonymous" integrity="sha384-gzxB7X9PJVjJ0D+8zhz0ucq5WUBS79PdzcP5QIjOQeW3Hp+cn1SkfeQIOFFMCCA3" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./loopcraft-web-6229ca8c9b9d8270.js" crossorigin="anonymous" integrity="sha384-cGdRDWzg6NEL/W4qhsjAimNtgHrPCz+zKSk/vGMwZwYe2aFqHFOpo09fOv/Vjgnl"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./loopcraft-web-dd04d20e0d9e9223_bg.wasm" crossorigin="anonymous" integrity="sha384-uQ8EcgnWFXI0XcQ2buyC2LPByMlXQiLHOBlyLkbgsFI53JyuRiVb41F+VlJirHft" as="fetch" type="application/wasm"></head>
 <body>
   <canvas id="loopcraft_canvas"></canvas>
   <div id="loopcraft_loading"><div class="load-inner"><div class="brand"><span class="fl">FL Studio</span><span class="hh">hoanghus</span></div><div class="bar"><i></i></div><div class="hint">Loading&hellip;</div></div></div>
